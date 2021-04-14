@@ -7,10 +7,10 @@ Objetivos:
 ### Diseño
 
 ### Implementacion
-
 1. Trastear con el editor
 - Se crea una ventana mediante el script _DecitionWindow_ el cual comprueba que los objetos seleccionados tienen el componente _DecitionManager_ el cual se encarga de los arboles en si.
 
+2. 
 
 ### Pruebas
 
