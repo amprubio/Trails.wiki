@@ -3,19 +3,30 @@
 
 Objetivos:
 * Implementacion de Behaviour Trees mediante editor
-  1. Nodos simples
-  2. Secuencias y selectores
+  1. Core (Actions, Composite, Decorator, Conditions)
+  * 1.1 Basics
+  -AIAgent->BTAsset 
+  * 1.2 Nodes
+    * 1.2.1 Actions
+    * 1.2.2 Composite
+    * 1.2.3 Conditionals
+    * 1.2.4 Decorators
+  * 1.3 Serialization 
+
+  2. Editor
+  * 2.1 Editors
+  * 2.2 Inspectors
 
 ### Diseño
 
 ### Implementacion
 
-- Se crea una ventana mediante el script _DecitionWindow_ el cual comprueba que los objetos seleccionados tienen el componente _DecitionManager_ el cual se encarga de los arboles en si.
 
-2. 
 
 ### Pruebas
 
 ### Referencias
 * Documentacion sobre el editor de Unity: [unity3d layout section](https://docs.unity3d.com/ScriptReference/GUILayout.html)
 * Assets para la escena de ejemplo: [Kenney](https://www.kenney.nl/assets?q=3d)
+* Repositorios de referencia
+
