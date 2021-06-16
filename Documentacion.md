@@ -1,18 +1,16 @@
 ## Trails: Un modelo integrador de arboles de comportamiento para videojuegos en Unity
 
 ### Introducción 
-Los arboles de comportamiento (BTs, por las siglas en inglés de Behaviour trees) son la tecnología utilizada hoy en día en la industria para implementar comportamientos complejos en los NPCs (Non playable Characters). Los BTs al igual que las SM se apoyan en acciones y elementos de percepción básicos programados directamente en el lenguaje del motor (con frecuencia C#/C++), y permiten combinarlos para generar comportamientos complejos. 
+Los Behaviour trees son la tecnología utilizada hoy en día en la industria para implementar comportamientos complejos en los NPCs. Los BTs al igual que las SM se apoyan en acciones y elementos de percepción básicos programados directamente en el lenguaje del motor (con frecuencia C#/C++), y permiten combinarlos para generar comportamientos complejos. 
 
 En general, los BTs se pueden percibir como una evolución de las máquinas de estados, aunque su expresividad es equivalente a la de un lenguaje de programación de propósito general, por ello, los BTs se pueden construir utilizando lenguajes visuales, y si su uso se restringe a especificar aspectos concretos del juego, pueden ser más adecuados para los diseñadores que las propias máquinas de estados. De hecho, en Halo 2, el juego que popularizo el uso de BTs, estos se usaban tanto por programadores como por diseñadores cuya mayoría también sabían programar.
 
-Los Behaviour Trees o BTs son utilizados en videojuegos para modelar la inteligencia artificial de los NPCs de una forma similar a las máquinas de estado. La diferencia principal radica en que los BTs eliminan las transiciones de las máquinas de estado, lo que permite subsanar los problemas derivados del crecimiento del número de transiciones típicos de las SMs. De esta forma, los arboles de comportamiento definen un mecanismo para decidir cuál es la siguiente acción que se ejecutará. Para ello, se incorpora información adicional de control a las acciones que determine cuál de ellas debe ser ejecutada en un momento dado.
+Los Behaviour Trees o BTs son utilizados en videojuegos para modelar la inteligencia artificial de los NPCs de una forma similar a las SM. La diferencia principal radica en que los BTs eliminan las transiciones de las SM, lo que permite subsanar los problemas derivados del crecimiento del número de transiciones típicos de las SMs. De esta forma, los arboles de comportamiento definen un mecanismo para decidir cuál es la siguiente acción que se ejecutará. Para ello, se incorpora información adicional de control a las acciones que determine cuál de ellas debe ser ejecutada en su momento.
 
-Esa información de control es modelada normalmente mediante nodos intermedios que toman decisiones sobre el orden en el que deben ejecutarse las acciones primitivas. Estas decisiones se toman utilizando los datos del entorno mediante nodos especiales que los chequean y utilizando el valor de retorno de las acciones. Y eso porque, al contrario que en una FSM, cuando la ejecución de un nodo de un BT termina, este notifica a su nodo padre si la ejecución de la acción tuvo exito (Success) o no (Failure). Con
+Esa información de control es modelada normalmente mediante nodos intermedios que toman decisiones sobre como y en qué orden es en el que deben ejecutarse las acciones. Estas decisiones se toman utilizando los datos del entorno mediante nodos especiales que los chequean y utilizando el valor de retorno de las acciones. Y eso porque, al contrario que en una FSM, cuando la ejecución de un nodo de un BT termina, este notifica a su nodo padre si la ejecución de la acción tuvo éxito (Success) o no (Failure). Con
 esa información de finalización y la información de entorno, los nodos intermedios toman decisiones sobre cuál es la siguiente acción a ejecutar.
 
-Los nodos de los BTs se distinguen entre los nodos hoja que contienen las
-acciones primitivas que alteran el entorno y los nodos internos, o nodos de decisión, con los que se montan los comportamientos complejos agrupando acciones
-primitivas. Estos últimos se agrupan en diferentes tipos según sus reglas de funcionamiento y existen distintas colecciones de tipos de nodos que proporcionan expresividad equivalente. Algunos de los más utilizados son:
+Los nodos de los BTs se distinguen entre los nodos hoja que contienen las acciones que alteran el entorno y los nodos internos, o nodos de decisión, con los que se montan los comportamientos complejos agrupando acciones. Estos últimos se agrupan en diferentes tipos según sus reglas de funcionamiento y existen distintas colecciones de tipos de nodos que proporcionan expresividad equivalente. Algunos de los más utilizados son:
 
 1- Composites: Estos nodos se caracterizan por tener una serie de hijos en su conjunto y su resultado depende del resultado de sus hijos. Estos se pueden categorizar en:
 
@@ -95,7 +93,7 @@ En cuanto al editor, el cual no se ha podido completar, pero nos encontramoos co
 
 ## Referencias
 * Documentacion sobre el editor de Unity: [unity3d layout section](https://docs.unity3d.com/ScriptReference/GUILayout.html)
-
+* Ian Millington IA for games 3rd edition
 * Repositorios de referencia
 [Behaviac](https://github.com/Tencent/behaviac)
 [UniBT](https://github.com/yoshidan/UniBT)
