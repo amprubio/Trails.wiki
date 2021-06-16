@@ -44,7 +44,7 @@ Contiene información sobre el nodo, su representación e indentificación.
 Contiene información del comportamiento que se mostrará al pasar el ratón sobre él.
 
 Los behaviourNodes están compuestos de métodos virtuales que implementarán los componentes y que controlan los estados del nodo.
-OnStart, OnReset, Run, OnEnter y OnExit.
+### OnStart, OnReset, Run, OnEnter y OnExit.
 
 ![image](https://user-images.githubusercontent.com/18735746/122268633-9998ff80-cedc-11eb-842e-444b58e8bcf0.png)
 
@@ -66,16 +66,19 @@ Ejecuta acciones en secuencia (Una detrás de otra esperando a su acción anteri
 
 ## Constraints - Condiciones para una acción
 ### AlwaysFailure
+Nodo que siempre devuelve Success
 ### AlwaysSuccess
+Nodo que siempre devuelve Failure
 ### BlackboardConstraint
-
+Dado un valor A y un valor B, si son del mismo tipo podemos compararlos.
 
 ## Decorators - Comportamientos que modifican la acción
 ### NodeGroup
+Ejecuta el hijo asignado y devuelve Success indiferentemente del resultado del hijo.
 ### RepeatForever
-Repite el mismo comportamiendo indefinidamente
+Repite el mismo comportamiento indefinidamente.
 ### Repeater
-Repite un comportamiento hasta que se cumple una condición
+Repite un comportamiento hasta que se cumple un número de ejecuciones.
 
 ### Core
 
