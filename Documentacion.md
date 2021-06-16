@@ -33,7 +33,11 @@ primitivas. Estos últimos se agrupan en diferentes tipos según sus reglas de f
 ### Core
 
 ### Editor
-En cuanto al editor, el cual no se ha podido completar, nos encntramoos con una representación gráfica del core más algunos añadidos para manejar eventos así como dibujar nodos en una ventana
+En cuanto al editor, el cual no se ha podido completar, nos encontramoos con una representación gráfica del core más algunos añadidos para manejar eventos y crear elementos más relacionados a interfaces de usuario.
+ -BehaviourTree: clase principal en la cual se representa la ventana, contiene referencias a otras clases que manejan eventos y dibujan texturas en ella.
+- BTEditorGrid: clase que dibuja el fondo de a pantalla.
+- BTEditorCanvas: clase que maneja los eventos de la ventana.
+- BTEditorGraph: 
 
 
 
