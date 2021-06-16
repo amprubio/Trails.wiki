@@ -1,31 +1,33 @@
 ## Trails: Un modelo integrador de arboles de comportamiento para videojuegos en Unity
 
 ### Introducción 
-Los arboles de comportamiento (BTs, por las siglas en inglés de Behaviour trees) son la tecnología utilizada hoy en día en la industria para implementar comportamientos complejos en los NPCs (Non playable Characters). Los BTs también se apoyan en acciones y elementos de percepción básicos programados directamente en el lenguaje del motor (con frecuencia C#/C++), y permiten combinarlos para generar comportamientos complejos. Los BTs se pueden percibir como una evolución de las máquinas de estados, aunque su expresividad es equivalente a la de un lenguaje de programación de propósito general. Sin embargo, los BTs se pueden construir utilizando lenguajes visuales, y si su uso se restringe a especificar aspectos concretos del juego, pueden ser más adecuados para los diseñadores que las propias máquinas de estados, que fácilmente pueden caer en situaciones de explosión combinatoria. De hecho, en Halo 2, el juego que popularizo el uso de BTs, estos se usaban tanto por programadores como por diseñadores cuya mayoría también sabían programar.
+Los arboles de comportamiento (BTs, por las siglas en inglés de Behaviour trees) son la tecnología utilizada hoy en día en la industria para implementar comportamientos complejos en los NPCs (Non playable Characters). Los BTs al igual que las SM se apoyan en acciones y elementos de percepción básicos programados directamente en el lenguaje del motor (con frecuencia C#/C++), y permiten combinarlos para generar comportamientos complejos. 
 
+En general, los BTs se pueden percibir como una evolución de las máquinas de estados, aunque su expresividad es equivalente a la de un lenguaje de programación de propósito general, por ello, los BTs se pueden construir utilizando lenguajes visuales, y si su uso se restringe a especificar aspectos concretos del juego, pueden ser más adecuados para los diseñadores que las propias máquinas de estados. De hecho, en Halo 2, el juego que popularizo el uso de BTs, estos se usaban tanto por programadores como por diseñadores cuya mayoría también sabían programar.
 
-Los Behaviour Trees o BTs son utilizados en videojuegos para modelar la inteligencia artificial de los NPCs de una forma similar a las máquinas de estado. La diferencia principal radica en que los BTs eliminan las transiciones de las máquinas de estado, lo que permite subsanar los problemas derivados del crecimiento del número de transiciones típicos de las FSMs. De esta forma, los ´arboles de comportamiento definen un mecanismo para decidir cuál es la siguiente acción que se ejecutará. Para ello, se incorpora información adicional de control a las acciones que determine cuál de ellas debe ser ejecutada en un momento dado. Esa información de control es modelada normalmente mediante nodos intermedios que toman decisiones sobre el orden en el que deben ejecutarse las acciones primitivas. Estas decisiones se toman utilizando los datos del entorno mediante nodos especiales que los chequean y utilizando el valor de retorno de las acciones. Y eso porque, al contrario que en una FSM, cuando la ejecución de un nodo de un BT termina, este notifica a su nodo padre si la ejecución de la acción tuvo ´exito (Success) o no (Failure). Con
+Los Behaviour Trees o BTs son utilizados en videojuegos para modelar la inteligencia artificial de los NPCs de una forma similar a las máquinas de estado. La diferencia principal radica en que los BTs eliminan las transiciones de las máquinas de estado, lo que permite subsanar los problemas derivados del crecimiento del número de transiciones típicos de las SMs. De esta forma, los arboles de comportamiento definen un mecanismo para decidir cuál es la siguiente acción que se ejecutará. Para ello, se incorpora información adicional de control a las acciones que determine cuál de ellas debe ser ejecutada en un momento dado.
+
+Esa información de control es modelada normalmente mediante nodos intermedios que toman decisiones sobre el orden en el que deben ejecutarse las acciones primitivas. Estas decisiones se toman utilizando los datos del entorno mediante nodos especiales que los chequean y utilizando el valor de retorno de las acciones. Y eso porque, al contrario que en una FSM, cuando la ejecución de un nodo de un BT termina, este notifica a su nodo padre si la ejecución de la acción tuvo exito (Success) o no (Failure). Con
 esa información de finalización y la información de entorno, los nodos intermedios toman decisiones sobre cuál es la siguiente acción a ejecutar.
 
 Los nodos de los BTs se distinguen entre los nodos hoja que contienen las
-acciones primitivas que alteran el entorno y los nodos internos, o nodos de decisi´on, con los que se montan los comportamientos complejos agrupando acciones
-primitivas. Estos ultimos se agrupan en diferentes tipos segun sus reglas de funcionamiento y existen distintas colecciones de tipos de nodos que proporcionan expresividad equivalente. Algunos de los más utilizados son:
+acciones primitivas que alteran el entorno y los nodos internos, o nodos de decisión, con los que se montan los comportamientos complejos agrupando acciones
+primitivas. Estos últimos se agrupan en diferentes tipos según sus reglas de funcionamiento y existen distintas colecciones de tipos de nodos que proporcionan expresividad equivalente. Algunos de los más utilizados son:
 
-Composites: Estos nodos se caracterizan por tener una serie de hijos en su conjunto y su resultado depende del resultado de sus hijos. Estos se pueden categorizar en:
+1- Composites: Estos nodos se caracterizan por tener una serie de hijos en su conjunto y su resultado depende del resultado de sus hijos. Estos se pueden categorizar en:
 
-**– Secuencias**: almacenan una lista de comportamientos que ejecutan en el orden que se han definido. Cuando el comportamiento que esta ejecutandose
-actualmente termina con exito, se ejecuta el siguiente. Si termina con fallo, el tambi´en lo hace. Si todos se han ejecutado con exito, el nodo devuelve exito.
+**– Secuencias**: Los hijos se ejecutan en el orden que se han definido. Cuando el comportamiento que esta ejecutandose actualmente termina con éxito, se ejecuta el siguiente. Si termina con fallo, este también lo hace. Si todos se han ejecutado con éxito, el nodo devuelve éxito.
 
-**– Selector**: tiene una lista de comportamientos hijo y los ejecuta en orden hasta
-encontrar uno que tiene ´exito. Si no encuentra ninguno, termina con fallo.
-El orden de los hijos del selector proporciona el orden en el que se eval´uan
-los comportamientos.
+**– Selector**: los ejecuta en orden hasta encontrar uno que tiene exito al contrario que la secuencia. Si no encuentra ninguno, termina con fallo. El orden de los hijos del selector proporciona el orden en el que se evaluan los comportamientos.
 
-**– Parallel**: el nodo parallel ejecuta a la vez todos los comportamientos hijo del nodo. No necesariamente esta ejecución debe ser concurrente, puede ser uno detrás de otro, pero dentro de la misma iteración en el bucle de juego. Los nodos parallels pueden tener diferentes políticas de finalización. Pueden finalizar como una secuencia, es decir en el momento que un nodo falle todo el nodo parallel falla, o como un selector, hasta que todos los nodos han fallado no falla el nodo.
+**– Parallel**: el nodo parallel ejecuta a la vez todos los comportamientos hijo del nodo mediante corrutinas. No necesariamente esta ejecución debe ser concurrente, puede ser uno detrás de otro, pero dentro de la misma iteración en el bucle de juego. Los nodos parallels pueden tener diferentes políticas de finalización. Pueden finalizar como una secuencia, es decir en el momento que un nodo falle todo el nodo parallel falla, o como un selector, hasta que todos los nodos han fallado no falla el nodo.
 
-**– Decorators**: Los decoradores son nodos especiales monoparentales y que permiten modificar el comportamiento o el resultado de ese hijo, incluyendo, guardas que controlan si el nodo se ejecutará o iteradores que permiten especificar un número de ejecuciones (Repeaters).
 
-Aunque decorato
+
+2- Decorators: Los decoradores son nodos especiales monoparentales y que permiten modificar el comportamiento o el resultado de ese hijo, incluyendo, guardas que controlan si el nodo se ejecutará o iteradores que permiten especificar un número de ejecuciones (Repeaters).
+
+3-Actions: Son nodos sin hijos que ejecutan una accion en concreto, su resultado depende de la acción en sí misma, un ejemplo de ella es mover un objeto a una posición x, devolverá success cuando se alcance dicha posición.
+
 
 
 
