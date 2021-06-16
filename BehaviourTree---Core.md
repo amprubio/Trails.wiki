@@ -5,7 +5,7 @@ Las clases padres de comportamientos son a efectos prácticos clases virtuales, 
 Ofrece la funcionalidad común a todos los comportamientos.
 Ayuda a su representación y ejecución.
 
-## Status: Failure, Success, Running y None 
+### Status: Failure, Success, Running y None 
 Sirven para que el editor maneje la ejecución de los nodos.
 ### mUniqueID_, mName_, mPos_ 
 Contiene información sobre el nodo, su representación e indentificación.
@@ -34,4 +34,9 @@ Ejecuta acciones en secuencia (Una detrás de otra esperando a su acción anteri
 ### BlackboardConstraint
 
 
-##Decorators
+## Decorators - Comportamientos que modifican la acción
+### NodeGroup
+### RepeatForever
+Repite el mismo comportamiendo indefinidamente
+### Repeater
+Repite un comportamiento hasta que se cumple una condición
