@@ -33,14 +33,15 @@ primitivas. Estos últimos se agrupan en diferentes tipos según sus reglas de f
 ### Core
 
 ### Editor
-En cuanto al editor, el cual no se ha podido completar, nos encontramoos con una representación gráfica del core más algunos añadidos para manejar eventos y crear elementos más relacionados a interfaces de usuario.
+En cuanto al editor, el cual no se ha podido completar, pero nos encontramoos con una representación gráfica del core más algunos añadidos para manejar eventos y crear elementos más relacionados a interfaces de usuario.
  -BehaviourTree: clase principal en la cual se representa la ventana, contiene referencias a otras clases que manejan eventos y dibujan texturas en ella.
-- BTEditorGrid: clase que dibuja el fondo de a pantalla.
-- BTEditorCanvas: clase que maneja los eventos de la ventana.
-- BTEditorGraph: 
-
-
-
+- **BTEditorGrid**: clase que dibuja el fondo de a pantalla.
+- **BTEditorCanvas**: clase que maneja los eventos de la ventana.
+- **BTEditorGraph**: clase que representa el Behaviour Tree, asi como sus eventos
+- **BTEditorGraphNode**: clase que representa cada uno de los nodos en pantalla así como sus posibles hijos, en caso de tenerlos.
+- **BTEditorStyles**: Contiene información de las texturas, fuentes y propiedades que usamos para representar todos los elementos de la ventana 
+- **BTEditorTreeLayout**: Enumerado que ayuda a configurar el layout a trabajar (Vista horizontal, vertical o libre)
+- **BTScriptCreation**: Contiene todo lo necesario para crear nuevos scripts con la herencia de los nodos correspondientes.
 
 ## Referencias
 * Documentacion sobre el editor de Unity: [unity3d layout section](https://docs.unity3d.com/ScriptReference/GUILayout.html)
