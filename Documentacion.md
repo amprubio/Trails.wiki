@@ -12,22 +12,20 @@ acciones primitivas que alteran el entorno y los nodos internos, o nodos de deci
 primitivas. Estos ultimos se agrupan en diferentes tipos segun sus reglas de funcionamiento y existen distintas colecciones de tipos de nodos que proporcionan expresividad equivalente. Algunos de los más utilizados son:
 
 Composites: Estos nodos se caracterizan por tener una serie de hijos en su conjunto y su resultado depende del resultado de sus hijos. Estos se pueden categorizar en:
+
 **– Secuencias**: almacenan una lista de comportamientos que ejecutan en el orden que se han definido. Cuando el comportamiento que esta ejecutandose
 actualmente termina con exito, se ejecuta el siguiente. Si termina con fallo, el tambi´en lo hace. Si todos se han ejecutado con exito, el nodo devuelve exito.
+
 **– Selector**: tiene una lista de comportamientos hijo y los ejecuta en orden hasta
 encontrar uno que tiene ´exito. Si no encuentra ninguno, termina con fallo.
 El orden de los hijos del selector proporciona el orden en el que se eval´uan
 los comportamientos.
-**– Parallel**: el nodo parallel ejecuta a la vez todos los comportamientos hijo
-del nodo. No necesariamente esta ejecuci´on debe ser concurrente, puede ser
-uno detrás de otro, pero dentro de la misma iteración en el bucle de juego.
-Los nodos parallels pueden tener diferentes políticas de finalización. Pueden
-finalizar como una secuencia, es decir en el momento que un nodo falle todo
-el nodo parallel falla, o como un selector, hasta que todos los nodos han
-fallado no falla el nodo.
+
+**– Parallel**: el nodo parallel ejecuta a la vez todos los comportamientos hijo del nodo. No necesariamente esta ejecución debe ser concurrente, puede ser uno detrás de otro, pero dentro de la misma iteración en el bucle de juego. Los nodos parallels pueden tener diferentes políticas de finalización. Pueden finalizar como una secuencia, es decir en el momento que un nodo falle todo el nodo parallel falla, o como un selector, hasta que todos los nodos han fallado no falla el nodo.
 
 **– Decorators**: Los decoradores son nodos especiales monoparentales y que permiten modificar el comportamiento o el resultado de ese hijo, incluyendo, guardas que controlan si el nodo se ejecutará o iteradores que permiten especificar un número de ejecuciones (Repeaters).
 
+Aunque decorato
 
 
 
