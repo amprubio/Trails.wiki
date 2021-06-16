@@ -12,10 +12,12 @@ Contiene información sobre el nodo, su representación e indentificación.
 ### mComment_ 
 Contiene información del comportamiento que se mostrará al pasar el ratón sobre él.
 
+Los behaviourNodes están compuestos de métodos virtuales que implementarán los componentes y que controlan los estados del nodo.
+OnStart, OnReset, Run, OnEnter y OnExit.
 
 ## Action - Comportamientos simples.
 ### Wait
-Paraliza la ejecución del árbol de comportamientos durante un tiempo definido.
+Usa un temporizador interno para controlar el tiempo que se ha ejecutado y mientras este no llegue a 0 el nodo devolverá Running (Se ejecutará el nodo), Cuando se agota cambiará el estado a Success permitiendo continuar con los comportamientos que los sigan.
 
 ## Composites - Acciones compuestas
 ### Parallel
