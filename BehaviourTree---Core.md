@@ -15,6 +15,9 @@ Contiene información del comportamiento que se mostrará al pasar el ratón sob
 Los behaviourNodes están compuestos de métodos virtuales que implementarán los componentes y que controlan los estados del nodo.
 OnStart, OnReset, Run, OnEnter y OnExit.
 
+![image](https://user-images.githubusercontent.com/18735746/122268633-9998ff80-cedc-11eb-842e-444b58e8bcf0.png)
+
+
 ## Action - Comportamientos simples.
 ### Wait
 Usa un temporizador interno para controlar el tiempo que se ha ejecutado y mientras este no llegue a 0 el nodo devolverá Running (Se ejecutará el nodo), Cuando se agota cambiará el estado a Success permitiendo continuar con los comportamientos que los sigan.
