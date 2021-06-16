@@ -23,17 +23,23 @@ primitivas. Estos últimos se agrupan en diferentes tipos según sus reglas de f
 **– Parallel**: el nodo parallel ejecuta a la vez todos los comportamientos hijo del nodo mediante corrutinas. No necesariamente esta ejecución debe ser concurrente, puede ser uno detrás de otro, pero dentro de la misma iteración en el bucle de juego. Los nodos parallels pueden tener diferentes políticas de finalización. Pueden finalizar como una secuencia, es decir en el momento que un nodo falle todo el nodo parallel falla, o como un selector, hasta que todos los nodos han fallado no falla el nodo.
 
 
-
 2- Decorators: Los decoradores son nodos especiales monoparentales y que permiten modificar el comportamiento o el resultado de ese hijo, incluyendo, guardas que controlan si el nodo se ejecutará o iteradores que permiten especificar un número de ejecuciones (Repeaters).
 
 3-Actions: Son nodos sin hijos que ejecutan una accion en concreto, su resultado depende de la acción en sí misma, un ejemplo de ella es mover un objeto a una posición x, devolverá success cuando se alcance dicha posición.
 
+
+## Implementacion 
+
+### Core
+
+### Editor
+En cuanto al editor, el cual no se ha podido completar, nos encntramoos con una representación gráfica del core más algunos añadidos para manejar eventos así como dibujar nodos en una ventana
 
 
 
 
 ## Referencias
 * Documentacion sobre el editor de Unity: [unity3d layout section](https://docs.unity3d.com/ScriptReference/GUILayout.html)
-* Assets para la escena de ejemplo: [Kenney](https://www.kenney.nl/assets?q=3d)
+
 * Repositorios de referencia
 
