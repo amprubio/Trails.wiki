@@ -2,21 +2,21 @@ Todos los comportamientos heredan de BehaviourNode para una implementación unif
 Las clases padres de comportamientos son a efectos prácticos clases virtuales, no se puede crear una Acción, de debe crear un componente que herede de Acción como puede ser el Wait.
 
 BehaviourNode - Ofrece la funcionalidad común a todos los comportamientos.
-Ayuda a su representación y ejecución
+Ayuda a su representación y ejecución.
 
-*Status: Failure, Success, Running y None - Sirven para que el editor maneje la ejecución de los nodos.
-*mUniqueID_, mName_, mPos_ - Contiene información sobre el nodo, su representación e indentificación.
-*mComment_ - Contiene información del comportamiento que se mostrará al pasar el ratón sobre él.
+#Status: Failure, Success, Running y None - Sirven para que el editor maneje la ejecución de los nodos.
+#mUniqueID_, mName_, mPos_ - Contiene información sobre el nodo, su representación e indentificación.
+#mComment_ - Contiene información del comportamiento que se mostrará al pasar el ratón sobre él.
 
 
-Action - Comportamientos simples
-*Wait - Paraliza la ejecución del árbol de comportamientos durante un tiempo definido
+Action - Comportamientos simples.
+#Wait - Paraliza la ejecución del árbol de comportamientos durante un tiempo definido.
 
 Composites - Acciones compuestas
-*Parallel - Permite la ejecución de multiples acciones simultáneas
-*RandomSelector -  Elige entre varias acciones para ejecutarla
-*Selector - Ejecuta una u otra accion basandose en una condición.
-*Sequence - Ejecuta acciones en secuencia (Una detrás de otra esperando a su acción anterior)
+#Parallel - Permite la ejecución de multiples acciones simultáneas.
+#RandomSelector -  Elige entre varias acciones para ejecutarla.
+#Selector - Ejecuta una u otra accion basandose en una condición.
+#Sequence - Ejecuta acciones en secuencia (Una detrás de otra esperando a su acción anterior).
 
 
 Constraints - Condiciones para una acción
